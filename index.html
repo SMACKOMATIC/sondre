@@ -6,6 +6,19 @@
 <title>Sondre Klæboe Jacobsen</title>
 <meta name="description" content="Sondre Klæboe Jacobsen, sivilingeniør, gründer og kommende romfarer. Reisen fra Helgeland mot verdensrommet.">
 <meta name="theme-color" content="#02040a">
+<script>
+  // Språk før første tegning: Eget valg på NO/EN-knappen, ellers nettleserens språk.
+  // Norsk (nb, nn, no) gir norsk, alt annet gir engelsk.
+  (function () {
+    var v = null;
+    try { v = localStorage.getItem('lang-choice'); } catch (e) {}
+    if (v !== 'no' && v !== 'en') {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      v = /^(nb|nn|no)\b/i.test(l) ? 'no' : 'en';
+    }
+    document.documentElement.lang = v === 'no' ? 'nb' : 'en';
+  })();
+</script>
 <link rel="canonical" href="https://sondre.com/">
 <meta property="og:site_name" content="sondre.com">
 <meta property="og:title" content="Sondre Klæboe Jacobsen">

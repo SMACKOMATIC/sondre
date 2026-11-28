@@ -7,19 +7,24 @@ const small = coarse || window.innerWidth < 820;
 
 // ---------- Language ----------
 // Buttons and storage use 'no'/'en'. The html lang attribute uses the BCP 47 code 'nb'.
+// The inline script in <head> picks the start language (saved choice, else browser language).
+// Only a click on NO/EN is stored, under 'lang-choice'. The old key 'lang' was written on every
+// visit with 'no' as default, so it is ignored: it does not tell us what the visitor chose.
 let lang = 'no';
-function setLang(next) {
+function setLang(next, remember = false) {
   lang = next;
   root.lang = next === 'no' ? 'nb' : 'en';
   document.querySelectorAll('[data-set-lang]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.setLang === next));
   });
-  try {
-    localStorage.setItem('lang', next);
-  } catch {}
+  if (remember) {
+    try {
+      localStorage.setItem('lang-choice', next);
+    } catch {}
+  }
   hudCache.name = null;
 }
-document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang, true)));
 
 // ---------- Chapters and scroll mapping ----------
 const sections = [...document.querySelectorAll('[data-chapter]')];
@@ -221,11 +226,7 @@ function onResize() {
 }
 
 // ---------- Start ----------
-let saved = null;
-try {
-  saved = localStorage.getItem('lang');
-} catch {}
-setLang(saved === 'en' || saved === 'no' ? saved : 'no');
+setLang(root.lang === 'en' ? 'en' : 'no');
 measure();
 window.addEventListener('resize', onResize);
 window.addEventListener('load', measure);
